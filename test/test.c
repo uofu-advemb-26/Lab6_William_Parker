@@ -144,19 +144,17 @@ static void test_different_priority_both_yield(void)
 static void supervisor(void *parameter)
 {
     (void)parameter;
-    for (;;) {
-        vTaskDelay(pdMS_TO_TICKS(5000)); // Waits for the python/unity to hook together.
-        UNITY_BEGIN();
-        RUN_TEST(test_binary_semaphore_priority_inversion);
-        RUN_TEST(test_mutex_priority_inheritance);
-        RUN_TEST(test_equal_priority_both_busy);
-        RUN_TEST(test_equal_priority_both_yield);
-        RUN_TEST(test_equal_priority_busy_and_yield);
-        RUN_TEST(test_different_priority_busy_high_starts_first);
-        RUN_TEST(test_different_priority_busy_low_starts_first);
-        RUN_TEST(test_different_priority_both_yield);
-        UNITY_END();
-    }
+    vTaskDelay(pdMS_TO_TICKS(5000)); // Waits for the python/unity to hook together.
+    UNITY_BEGIN();
+    RUN_TEST(test_binary_semaphore_priority_inversion);
+    RUN_TEST(test_mutex_priority_inheritance);
+    RUN_TEST(test_equal_priority_both_busy);
+    RUN_TEST(test_equal_priority_both_yield);
+    RUN_TEST(test_equal_priority_busy_and_yield);
+    RUN_TEST(test_different_priority_busy_high_starts_first);
+    RUN_TEST(test_different_priority_busy_low_starts_first);
+    RUN_TEST(test_different_priority_both_yield);
+    UNITY_END();
 }
 
 int main(void)
