@@ -1,0 +1,31 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug scheduling (CMSIS-DAP)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/src/scheduling.elf",
+            "servertype": "openocd",
+            "openOCDPreConfigLaunchCommands": ["set USE_CORE 0"],
+            "configFiles": ["interface/cmsis-dap.cfg", "target/rp2040.cfg"],
+            "openOCDLaunchCommands": ["adapter speed 5000"],
+            "runToEntryPoint": "main",
+            "preLaunchTask": "Build lab"
+        },
+        {
+            "name": "Debug Unity tests (CMSIS-DAP)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/test/mytest.elf",
+            "servertype": "openocd",
+            "openOCDPreConfigLaunchCommands": ["set USE_CORE 0"],
+            "configFiles": ["interface/cmsis-dap.cfg", "target/rp2040.cfg"],
+            "openOCDLaunchCommands": ["adapter speed 5000"],
+            "runToEntryPoint": "main",
+            "preLaunchTask": "Build lab"
+        }
+    ]
+}

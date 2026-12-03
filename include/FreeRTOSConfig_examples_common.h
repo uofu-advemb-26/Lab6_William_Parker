@@ -81,7 +81,17 @@
 #define configUSE_DAEMON_TASK_STARTUP_HOOK      0
 
 /* Run time and task stats gathering related definitions. */
-#define configGENERATE_RUN_TIME_STATS           0
+#include <stdint.h>
+#ifdef __cplusplus
+extern "C" uint64_t time_us_64(void);
+#else
+extern uint64_t time_us_64(void);
+#endif
+#define configGENERATE_RUN_TIME_STATS           1
+#define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS() ((void)0) // We use the RP2040's time_us_64() function to get the current time in microseconds, so no configuration is needed.
+#define portGET_RUN_TIME_COUNTER_VALUE()        time_us_64() 
+#define configRUN_TIME_COUNTER_TYPE            uint64_t
+
 #define configUSE_TRACE_FACILITY                1
 #define configUSE_STATS_FORMATTING_FUNCTIONS    0
 
