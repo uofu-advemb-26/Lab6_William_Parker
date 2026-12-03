@@ -34,7 +34,10 @@ else()
 endif()
 
 if(DEFINED ENV{OPENOCD_PATH})
-    set(OPENOCD_PATH $ENV{OPENOCD_PATH})
+    set(OPENOCD_PATH "$ENV{OPENOCD_PATH}")
+endif()
+if(OPENOCD_PATH)
+    set(OPENOCD_SCRIPTS -s "${OPENOCD_PATH}")
 endif()
 
 # ====================================================================================

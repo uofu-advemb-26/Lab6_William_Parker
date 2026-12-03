@@ -1,0 +1,45 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Configure lab",
+            "type": "process",
+            "command": "cmake",
+            "args": [
+                "-S", "${workspaceFolder}",
+                "-B", "${workspaceFolder}/build",
+                "-DCMAKE_BUILD_TYPE=Debug",
+                "-DPICO_BOARD=pico_w"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Build lab",
+            "type": "process",
+            "command": "cmake",
+            "args": [
+                "--build", "${workspaceFolder}/build",
+                "--parallel", "--target", "scheduling", "mytest"
+            ],
+            "dependsOn": "Configure lab",
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Flash scheduling (CMSIS-DAP)",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--build", "${workspaceFolder}/build", "--target", "openocd_flash"],
+            "dependsOn": "Configure lab",
+            "problemMatcher": []
+        },
+        {
+            "label": "Flash Unity tests (CMSIS-DAP)",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--build", "${workspaceFolder}/build", "--target", "openocd_test"],
+            "dependsOn": "Configure lab",
+            "problemMatcher": []
+        }
+    ]
+}

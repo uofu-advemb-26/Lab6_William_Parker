@@ -1,9 +1,10 @@
 # This is the main binary. List your C files here.
 add_executable(scheduling
     scheduling.c
+    scheduling_main.c
     )
 
-pico_set_program_name(scheduling "test")
+pico_set_program_name(scheduling "scheduling")
 pico_set_program_version(scheduling "0.1")
 
 # Modify the below lines to enable/disable output over UART/USB.
@@ -35,4 +36,8 @@ find_program(OPENOCD openocd)
 find_program(PICOTOOL picotool)
 
 add_custom_target(flash ${PICOTOOL} load -f $<TARGET_FILE:scheduling> DEPENDS scheduling)
-add_custom_target(openocd_flash ${OPENOCD} -f interface/cmsis-dap.cfg -f target/rp2040.cfg -c 'adapter speed 5000' -c 'program "$<TARGET_FILE:scheduling>" verify reset exit' DEPENDS scheduling)
+add_custom_target(openocd_flash
+    COMMAND ${OPENOCD} ${OPENOCD_SCRIPTS} -f interface/cmsis-dap.cfg -f target/rp2040.cfg
+        -c "adapter speed 5000" -c "program \"$<TARGET_FILE:scheduling>\" verify reset exit"
+    DEPENDS scheduling
+    VERBATIM)
