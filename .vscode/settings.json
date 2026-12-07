@@ -1,0 +1,7 @@
+{
+    "robotcode.disableExtension": true,
+    "editor.hover.delay": 1500,
+    "editor.hover.sticky": false,
+    "cortex-debug.gdbPath.linux": "/home/jackw/.local/share/stm32cube/bundles/gnu-gdb-for-stm32/14.3.1+st.2/bin/arm-none-eabi-gdb",
+    "cortex-debug.objdumpPath.linux": "/usr/bin/arm-none-eabi-objdump"
+}
